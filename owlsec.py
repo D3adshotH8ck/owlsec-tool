@@ -8,13 +8,13 @@ import socket
 from datetime import timedelta
 from colorama import Fore, Style, init
 
-# Try to import distro, but we will only use it if we are actually on Linux
+
 try:
     import distro
 except ImportError:
     distro = None
 
-# Initialize color settings
+
 init(autoreset=True)
 
 def get_size(bytes, suffix="B"):
@@ -49,7 +49,7 @@ def clear_screen():
     os.system('cls' if os.name == 'nt' else 'clear')
 
 def draw_fetch():
-    # 1. Gather Stats
+    # Gather Stats
     uname = platform.uname()
     host_name = socket.gethostname()
     kernel = uname.release
@@ -69,7 +69,7 @@ def draw_fetch():
     ram_usage = f"{get_size(svmem.used)} / {get_size(svmem.total)}"
     ip_addr = get_ip()
     
-    # 2. Setup Colors
+    #  Setup Colors
     c_red = Fore.RED
     c_cyan = Fore.CYAN
     c_white = Fore.WHITE
@@ -78,13 +78,12 @@ def draw_fetch():
     c_blue = Fore.BLUE
     c_magenta = Fore.MAGENTA
     
-    # 3. Graphics
-    # UPDATED: Aggressive Owl with slanted brows / \ and sharp beak V
+    #  Graphics
     owl_art = [
         f"{c_cyan}   ,_,    ",
-        f"{c_cyan}  /{c_red}O{c_cyan},{c_red}O{c_cyan}\\   ", # Slanted angry brows
+        f"{c_cyan}  /{c_red}O{c_cyan},{c_red}O{c_cyan}\\   ", 
         f"{c_cyan}  (   )   ",
-        f"{c_cyan}   \"V\"    ", # Sharp beak
+        f"{c_cyan}   \"V\"    ", 
         f"          ", 
         f"          ",
         f"          " 
@@ -103,13 +102,13 @@ def draw_fetch():
     clear_screen()
     print("\n") 
 
-    # 4. Print Header (Owl + Text)
+    # Print Header
     for owl_line, text_line in zip(owl_art, text_art):
         print(f" {owl_line}  {text_line}")
 
     print("\n")
 
-    # 5. Print Stats (Indented)
+    # Print Stats
     spacer = "           " 
     
     print(f"{spacer}{c_cyan}USER    {c_white}: {user}@{host_name}")
@@ -122,7 +121,7 @@ def draw_fetch():
     
     print("\n")
     
-    # 6. The "Color Bar" Finish
+    # The Color Bar
     print(f"{spacer}   {c_red}███{c_green}███{c_yellow}███{c_blue}███{c_magenta}███{c_cyan}███{c_white}███")
     
     print("\n")

@@ -3,6 +3,10 @@
 A custom, cross-platform system information fetching tool built for the **Owlsec** cybersecurity community.
 Features an aggressive ASCII art design and "Aggressive" owl branding.
 
+## 📸 Preview
+
+![Owlsec Tool Preview](tool.PNG)
+
 ## 🚀 Installation
 
 ### Windows
