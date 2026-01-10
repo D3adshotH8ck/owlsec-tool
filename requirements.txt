@@ -1,3 +1,5 @@
-psutil
-colorama
-distro
+colorama==0.4.6
+psutil==7.2.1
+python-nmap==0.7.1
+python-whois==0.9.6
+distro==1.9.0
