@@ -19,8 +19,12 @@ def install_missing(package_name, import_name=None):
     except ImportError:
         print(f"{Fore.YELLOW}[!] Missing {package_name}. Attempting auto-install...")
         try:
-            subprocess.check_call([sys.executable, "-m", "pip", "install", package_name])
-            print(f"{Fore.GREEN}[+] Successfully installed {package_name}. Please restart the script.")
+            cmd = [sys.executable, "-m", "pip", "install", package_name]
+            if platform.system() == "Linux":
+                cmd.append("--break-system-packages")
+            
+            subprocess.check_call(cmd)
+            print(f"{Fore.GREEN}[+] Successfully installed {package_name}. Please restart.")
             sys.exit(0)
         except Exception as e:
             print(f"{Fore.RED}[x] Failed to install {package_name}: {e}")
