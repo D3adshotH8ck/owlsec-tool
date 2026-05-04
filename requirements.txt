@@ -2,4 +2,6 @@ colorama==0.4.6
 psutil==7.2.1
 python-nmap==0.7.1
 python-whois==0.9.6
+requests==2.32.3
+beautifulsoup4==4.12.3
 distro==1.9.0
